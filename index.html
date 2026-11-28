@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Clock | MONOGRAPH.</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #1C2021; }
+    body { display: grid; place-items: center; min-height: 100vh; }
+    svg { display: block; width: 100%; max-width: min(100vw, 210vh); height: auto; }
+    text { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main style="width:100%;display:grid;place-items:center" aria-label="Korea Standard Time">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 158" aria-hidden="true">
+      <g fill="#F7F6F3" text-anchor="middle">
+        <text id="weekday" x="150" y="27" font-family="Arial,sans-serif" font-size="10" letter-spacing="3" opacity=".68"></text>
+        <text id="clock" x="150" y="103" font-family="Georgia,Times New Roman,serif" font-size="62" font-weight="400" textLength="256" lengthAdjust="spacingAndGlyphs">--:--:--</text>
+        <text id="date" x="150" y="138" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" opacity=".72"></text>
+      </g>
+    </svg>
+    <span id="accessible-time" class="sr-only"></span>
+  </main>
+  <noscript>This clock requires JavaScript.</noscript>
+  <script>
+    'use strict';
+    const tz = 'Asia/Seoul';
+    const timeFormat = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    const weekdayFormat = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'long' });
+    const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: tz, month: 'long', day: 'numeric', year: 'numeric' });
+    const clock = document.getElementById('clock');
+    const weekday = document.getElementById('weekday');
+    const date = document.getElementById('date');
+    const accessible = document.getElementById('accessible-time');
+    function tick() {
+      const now = new Date();
+      const time = timeFormat.format(now);
+      const day = weekdayFormat.format(now);
+      const stamp = dateFormat.format(now);
+      if (clock.textContent !== time) clock.textContent = time;
+      weekday.textContent = day.toUpperCase();
+      date.textContent = stamp.toUpperCase();
+      accessible.textContent = `${day}, ${stamp}, ${time} KST`;
+    }
+    tick();
+    setInterval(tick, 250);
+    document.addEventListener('visibilitychange', tick);
+  </script>
+</body>
+</html>
