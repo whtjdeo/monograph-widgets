@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>FRAGMENTS — Clock</title>
+<meta name="color-scheme" content="light dark">
+<title>MELLOW — Clock</title>
 <script>
 (function(){var theme=new URLSearchParams(location.search).get('theme');if(['light','auto','dark'].includes(theme))document.documentElement.dataset.theme=theme;})();
 </script>
 <style>
-
-/* FRAGMENTS / Oceanic editorial */
-:root{color-scheme:dark;--surface:#182526;--ink:#e8eeee;--muted:#a5b9be;--accent:#8ba9b6;--rule:#40575b;--selection:#8ba9b6;--selection-ink:#142426}
-:root[data-theme="light"]{color-scheme:light;--surface:#f4f6f5;--ink:#182526;--muted:#52676d;--accent:#23555f;--rule:#c5d0d1;--selection:#23555f;--selection-ink:#fff}
-@media(prefers-color-scheme:light){:root[data-theme="auto"]{color-scheme:light;--surface:#f4f6f5;--ink:#182526;--muted:#52676d;--accent:#23555f;--rule:#c5d0d1;--selection:#23555f;--selection-ink:#fff}}
+/* MELLOW / Soft editorial */
+:root{color-scheme:light;--surface:#F4DCE3;--ink:#60434C;--muted:#805D67;--accent:#9B536B;--rule:#D6ADB8;--selection:#B9718A;--selection-ink:#FFF9F5}
+:root[data-theme="light"]{color-scheme:light;--surface:#FBF5EF;--ink:#60434C;--muted:#805D67;--accent:#9B536B;--rule:#E4C4CC;--selection:#B9718A;--selection-ink:#FFF9F5}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#392B33;--ink:#F7E5E9;--muted:#D8B8C4;--accent:#E6AFC1;--rule:#795865;--selection:#E6AFC1;--selection-ink:#392B33}
+@media(prefers-color-scheme:dark){:root[data-theme="auto"]{color-scheme:dark;--surface:#392B33;--ink:#F7E5E9;--muted:#D8B8C4;--accent:#E6AFC1;--rule:#795865;--selection:#E6AFC1;--selection-ink:#392B33}}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:var(--surface);color:var(--ink)}
 body{font-family:Arial,'Malgun Gothic',sans-serif}
