@@ -9,28 +9,39 @@
 (function(){var theme=new URLSearchParams(location.search).get('theme');if(['light','auto','dark'].includes(theme))document.documentElement.dataset.theme=theme;})();
 </script>
 <style>
-
 /* FRAGMENTS / Oceanic editorial */
 :root{color-scheme:dark;--surface:#182526;--ink:#e8eeee;--muted:#a5b9be;--accent:#8ba9b6;--rule:#40575b;--selection:#8ba9b6;--selection-ink:#142426}
 :root[data-theme="light"]{color-scheme:light;--surface:#f4f6f5;--ink:#182526;--muted:#52676d;--accent:#23555f;--rule:#c5d0d1;--selection:#23555f;--selection-ink:#fff}
 @media(prefers-color-scheme:light){:root[data-theme="auto"]{color-scheme:light;--surface:#f4f6f5;--ink:#182526;--muted:#52676d;--accent:#23555f;--rule:#c5d0d1;--selection:#23555f;--selection-ink:#fff}}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;min-height:100%;background:var(--surface);color:var(--ink)}
-body{font-family:Arial,'Malgun Gothic',sans-serif}
-.card{background:var(--surface);color:var(--ink);border:0;border-radius:0;padding:clamp(14px,5vw,22px);max-width:650px;margin:auto}
-.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+html,body{margin:0;width:100%;height:100%;min-height:0;overflow:hidden;background:var(--surface);color:var(--ink)}
+body{font-family:Arial,'Malgun Gothic',sans-serif;display:flex;align-items:stretch;justify-content:center}
+.card{background:var(--surface);color:var(--ink);border:0;border-radius:0;width:100%;height:100%;min-height:0;max-width:650px;display:flex;flex-direction:column;padding:clamp(8px,3vh,22px);margin:0 auto}
+.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
 .eyebrow{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:500}
 button:focus-visible,select:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-
-.year{font-size:10px;letter-spacing:.1em;color:var(--muted)}.head{display:flex;align-items:center;justify-content:space-between;margin:12px 0 16px;gap:6px}.month{font:400 clamp(26px,11vw,48px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:var(--ink)}.nav{display:flex;gap:3px}.nav button{border:0;background:transparent;color:var(--accent);padding:5px;cursor:pointer;display:grid;place-items:center}.nav svg{width:16px;height:16px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.weekday{font-size:10px;color:var(--muted);padding:0 0 8px;border-bottom:1px solid var(--rule);letter-spacing:.06em}.day{aspect-ratio:1;display:grid;place-items:center;min-width:0;font:400 clamp(12px,4.6vw,18px)/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}.weekend{color:var(--muted)}.today{background:var(--selection);color:var(--selection-ink);border-radius:50%}.foot{margin-top:13px;padding-top:10px;border-top:1px solid var(--rule);font-size:10px;color:var(--muted);letter-spacing:.08em}.reset{border:0;background:transparent;color:var(--accent);font:inherit;letter-spacing:.1em;cursor:pointer;padding:4px 0}
-
+.year{font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.head{display:flex;align-items:center;justify-content:space-between;margin:clamp(5px,2vh,12px) 0 clamp(5px,2vh,14px);gap:6px;flex:0 0 auto}
+.month{font:400 clamp(20px,min(10vw,11vh),48px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:var(--ink)}
+.nav{display:flex;gap:3px}
+.nav button{border:0;background:transparent;color:var(--accent);padding:5px;min-width:24px;min-height:24px;cursor:pointer;display:grid;place-items:center}
+.nav svg{width:16px;height:16px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));gap:clamp(1px,.6vh,4px);text-align:center;flex:1 1 auto;min-height:0;align-items:stretch}
+.weekday{font-size:clamp(8px,2.8vh,10px);color:var(--muted);padding:0 0 clamp(2px,1vh,8px);border-bottom:1px solid var(--rule);letter-spacing:.06em}
+.day{display:grid;place-items:center;min-width:0;min-height:0;font:400 clamp(11px,min(4.6vw,4.2vh),18px)/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums}
+.weekend{color:var(--muted)}
+.today{background:radial-gradient(circle closest-side,var(--selection) 98%,transparent 100%);color:var(--selection-ink)}
+.foot{margin-top:clamp(3px,1.5vh,10px);padding-top:clamp(3px,1.2vh,8px);border-top:1px solid var(--rule);font-size:clamp(8px,2.5vh,10px);color:var(--muted);letter-spacing:.08em}
+.reset{border:0;background:transparent;color:var(--accent);font:inherit;letter-spacing:.1em;cursor:pointer;padding:4px 0}
+/* Tiny embeds retain scrolling rather than clipping controls. */
+@media(max-height:190px){html,body{overflow:auto}.card{min-height:190px}}
 </style>
 </head>
 <body>
 <main class="card"><div class="top"><span class="eyebrow">MONTHLY EDITION</span><span class="year" id="year"></span></div><div class="head"><div class="month" id="month" aria-live="polite"></div><div class="nav"><button id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div></div><div class="grid" id="grid"></div><div class="foot"><span id="date"></span><button class="reset" id="reset">TODAY ↗</button></div></main>
 <script>
-const $=id=>document.getElementById(id),tz='Asia/Seoul';function local(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return ['year','month','day'].map(k=>+p.find(v=>v.type===k).value)}let [y,m]=local(),follow=true;function render(){const [ty,tm,td]=local();if(follow){y=ty;m=tm}$('year').textContent=y;$('month').textContent=new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));$('date').textContent=ty+'.'+String(tm).padStart(2,'0')+'.'+String(td).padStart(2,'0')+' / KST';const grid=$('grid');grid.replaceChildren();function add(t,c){const e=document.createElement('div');e.className=c;e.textContent=t;grid.append(e);return e}['S','M','T','W','T','F','S'].forEach(t=>add(t,'weekday'));const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),end=new Date(Date.UTC(y,m,0)).getUTCDate();for(let i=0;i<first;i++)add('','day');for(let d=1;d<=end;d++){const w=(first+d-1)%7,isToday=y===ty&&m===tm&&d===td;const el=add(d,'day'+(isToday?' today':w===0||w===6?' weekend':''));if(isToday)el.setAttribute('aria-current','date')}}function step(n){follow=false;const d=new Date(Date.UTC(y,m-1+n,1));y=d.getUTCFullYear();m=d.getUTCMonth()+1;render()}$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('reset').onclick=()=>{follow=true;render()};render();setInterval(render,30000);document.addEventListener('visibilitychange',render);
+const $=id=>document.getElementById(id),tz='Asia/Seoul';function local(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());return ['year','month','day'].map(k=>+p.find(v=>v.type===k).value)}let [y,m]=local(),follow=true;function render(){const [ty,tm,td]=local();if(follow){y=ty;m=tm}$('year').textContent=y;$('month').textContent=new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));$('date').textContent=ty+'.'+String(tm).padStart(2,'0')+'.'+String(td).padStart(2,'0')+' / KST';const grid=$('grid');grid.replaceChildren();function add(t,c){const e=document.createElement('div');e.className=c;e.textContent=t;grid.append(e);return e}['S','M','T','W','T','F','S'].forEach(t=>add(t,'weekday'));const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),end=new Date(Date.UTC(y,m,0)).getUTCDate();for(let i=0;i<first;i++)add('','day');for(let d=1;d<=end;d++){const w=(first+d-1)%7,isToday=y===ty&&m===tm&&d===td;const el=add(d,'day'+(isToday?' today':w===0||w===6?' weekend':''));if(isToday)el.setAttribute('aria-current','date')}for(let i=first+end;i<42;i++)add('','day')}function step(n){follow=false;const d=new Date(Date.UTC(y,m-1+n,1));y=d.getUTCFullYear();m=d.getUTCMonth()+1;render()}$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('reset').onclick=()=>{follow=true;render()};render();setInterval(render,30000);document.addEventListener('visibilitychange',render);
 </script>
 </body>
 </html>
